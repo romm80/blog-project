@@ -1,5 +1,7 @@
-use crate::domain::error::DomainError;
-use crate::domain::user::{Email, Password, Username};
+use crate::domain::{
+    error::DomainError,
+    user::{Email, Password, Username},
+};
 
 pub struct NewUser {
     pub username: Username,

@@ -1,7 +1,9 @@
 use crate::bootstrap::{App, TokenService};
-use crate::domain::post::{NewPost, UpdatePost};
-use crate::domain::user::{Login, NewUser};
-use crate::domain::{post, user};
+use crate::domain::{
+    post::{NewPost, UpdatePost},
+    user::{Login, NewUser},
+    {post, user},
+};
 use crate::presentation::grpc_service::blog_service_server::{BlogService, BlogServiceServer};
 use tonic::metadata::MetadataMap;
 use tonic::{Request, Response, Status};

@@ -1,6 +1,6 @@
-use crate::domain::user::NewUser;
 use crate::domain::{
     ids::UserId,
+    user::NewUser,
     user::{email::Email, username::Username},
 };
 use chrono::{DateTime, Utc};

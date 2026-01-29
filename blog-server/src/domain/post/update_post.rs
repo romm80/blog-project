@@ -1,6 +1,8 @@
-use crate::domain::error::DomainError;
-use crate::domain::ids::PostId;
-use crate::domain::post::{Content, Title};
+use crate::domain::{
+    error::DomainError,
+    ids::PostId,
+    post::{Content, Title},
+};
 
 pub struct UpdatePost {
     pub id: PostId,

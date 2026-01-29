@@ -1,8 +1,8 @@
-use crate::domain::post::{NewPost, UpdatePost};
 use crate::domain::{
     error::DomainError,
     ids::{PostId, UserId},
     post::{content::Content, title::Title},
+    post::{NewPost, UpdatePost},
 };
 use chrono::{DateTime, Utc};
 

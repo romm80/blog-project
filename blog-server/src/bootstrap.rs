@@ -1,6 +1,7 @@
 use crate::application::blog_service;
-use crate::presentation::grpc_service::GrpcService;
-use crate::presentation::grpc_service::blog_service_server::BlogServiceServer;
+use crate::presentation::{
+    grpc_service::blog_service_server::BlogServiceServer, grpc_service::GrpcService,
+};
 use crate::{
     application::{auth_service, state},
     data, infrastructure,

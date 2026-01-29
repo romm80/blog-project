@@ -1,6 +1,5 @@
 use super::config::AppConfig;
-use sqlx::PgPool;
-use sqlx::postgres::PgPoolOptions;
+use sqlx::{postgres::PgPoolOptions, PgPool};
 use std::time::Duration;
 use tracing::info;
 

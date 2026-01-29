@@ -1,5 +1,7 @@
-use crate::domain::error::DomainError;
-use crate::domain::post::{Content, Title};
+use crate::domain::{
+    error::DomainError,
+    post::{Content, Title},
+};
 
 pub struct NewPost {
     pub title: Title,

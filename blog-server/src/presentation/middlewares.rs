@@ -1,8 +1,10 @@
 use crate::bootstrap::TokenService;
-use axum::extract::{Request, State};
-use axum::http::{HeaderMap, StatusCode, header};
-use axum::middleware::Next;
-use axum::response::Response;
+use axum::{
+    extract::{Request, State},
+    http::{header, HeaderMap, StatusCode},
+    middleware::Next,
+    response::Response,
+};
 
 #[derive(Clone)]
 pub struct AuthUser {

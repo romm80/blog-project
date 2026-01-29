@@ -1,5 +1,8 @@
-use crate::domain::user::{Login, NewUser, User};
-use crate::{application::ports, domain::error};
+use crate::application::ports;
+use crate::domain::{
+    error,
+    user::{Login, NewUser, User},
+};
 use tokio::task;
 use tracing::info;
 

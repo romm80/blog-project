@@ -89,7 +89,7 @@ fn default_offset() -> i64 {
 }
 
 #[derive(Deserialize, Debug)]
-pub struct ListPostsRequest {
+pub struct Pagination {
     #[serde(default = "default_limit")]
     pub limit: i64,
     #[serde(default = "default_offset")]

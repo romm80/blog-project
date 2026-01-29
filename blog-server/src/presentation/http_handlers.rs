@@ -1,7 +1,9 @@
-use crate::domain::post::{NewPost, UpdatePost};
-use crate::domain::user::{Login, NewUser};
+use crate::domain::{
+    post::{NewPost, UpdatePost},
+    user::{Login, NewUser},
+};
 use crate::infrastructure::config::AppConfig;
-use crate::presentation::dto::ListPostsResponse;
+use crate::presentation::dto::{ListPostsResponse, Pagination};
 use crate::{
     bootstrap::{App, TokenService},
     presentation::{
@@ -12,10 +14,8 @@ use crate::{
         middlewares::AuthUser,
     },
 };
-use axum::extract::Path;
-use axum::http::{HeaderValue, Method};
 use axum::{
-    extract::State, http::StatusCode, middleware,
+    extract::{Path, Query, State}, http::{HeaderValue, Method, StatusCode}, middleware,
     routing::{delete, get, post, put},
     Extension,
     Json,
@@ -140,19 +140,19 @@ async fn delete_post(
 
 async fn list_posts(
     state: State<App>,
-    req: Json<dto::ListPostsRequest>,
+    Query(pagination): Query<Pagination>,
 ) -> Result<(StatusCode, Json<ListPostsResponse>), AppError> {
     let (posts, total) = state
         .blog_service
-        .get_all_posts(req.limit, req.offset)
+        .get_all_posts(pagination.limit, pagination.offset)
         .await?;
     Ok((
         StatusCode::OK,
         Json(ListPostsResponse {
             posts: posts.into_iter().map(Post::from).collect(),
             total,
-            limit: req.limit,
-            offset: req.offset,
+            limit: pagination.limit,
+            offset: pagination.offset,
         }),
     ))
 }
