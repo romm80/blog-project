@@ -16,11 +16,6 @@ pub struct LoginRequest {
 }
 
 #[derive(Serialize)]
-pub struct Token {
-    pub token: String,
-}
-
-#[derive(Serialize)]
 pub struct User {
     pub id: i64,
     pub username: String,
@@ -41,7 +36,7 @@ impl From<user::User> for User {
 
 #[derive(Serialize)]
 pub struct AuthResponse {
-    pub token: Token,
+    pub token: String,
     pub user: User,
 }
 
@@ -53,8 +48,8 @@ pub struct CreatePost {
 
 #[derive(Deserialize)]
 pub struct UpdatePost {
-    pub title: String,
-    pub content: String,
+    pub title: Option<String>,
+    pub content: Option<String>,
 }
 
 #[derive(Serialize)]

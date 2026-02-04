@@ -6,6 +6,7 @@ use crate::domain::{
 };
 use chrono::{DateTime, Utc};
 
+#[derive(PartialEq, Debug)]
 pub struct Post {
     pub id: PostId,
     pub title: Title,
@@ -36,8 +37,8 @@ impl Post {
 
         Ok(Self {
             id: self.id,
-            title: update_post.title,
-            content: update_post.content,
+            title: update_post.title.unwrap_or(self.title),
+            content: update_post.content.unwrap_or(self.content),
             author_id: self.author_id,
             created_at: self.created_at,
             updated_at: Utc::now(),

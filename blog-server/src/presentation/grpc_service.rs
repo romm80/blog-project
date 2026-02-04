@@ -44,7 +44,7 @@ impl BlogService for GrpcService {
     async fn register_user(
         &self,
         request: Request<RegisterUserRequest>,
-    ) -> Result<Response<RegisterUserResponse>, Status> {
+    ) -> Result<Response<AuthUserResponse>, Status> {
         let req = request.into_inner();
         let (token, user) = self
             .state
@@ -52,7 +52,7 @@ impl BlogService for GrpcService {
             .register(NewUser::new(&req.username, &req.email, &req.password)?)
             .await?;
 
-        Ok(Response::new(RegisterUserResponse {
+        Ok(Response::new(AuthUserResponse {
             token,
             user: Some(user.into()),
         }))
@@ -61,7 +61,7 @@ impl BlogService for GrpcService {
     async fn login_user(
         &self,
         request: Request<LoginUserRequest>,
-    ) -> Result<Response<LoginUserResponse>, Status> {
+    ) -> Result<Response<AuthUserResponse>, Status> {
         let req = request.into_inner();
         let (token, user) = self
             .state
@@ -69,7 +69,7 @@ impl BlogService for GrpcService {
             .login(Login::new(&req.username, &req.password)?)
             .await?;
 
-        Ok(Response::new(LoginUserResponse {
+        Ok(Response::new(AuthUserResponse {
             token,
             user: Some(user.into()),
         }))
@@ -115,7 +115,7 @@ impl BlogService for GrpcService {
             .blog_service
             .update_post(
                 user_id,
-                UpdatePost::new(req.id, req.title.as_ref(), req.content.as_ref())?,
+                UpdatePost::new(req.id, req.title.clone(), req.content.clone())?,
             )
             .await?;
 

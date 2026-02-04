@@ -4,8 +4,10 @@ use crate::domain::{
     error::DomainError,
     post::{Content, Post, Title},
 };
-use sqlx::types::chrono::{DateTime, Utc};
-use sqlx::{FromRow, PgPool};
+use sqlx::{
+    types::chrono::{DateTime, Utc}, FromRow,
+    PgPool,
+};
 use tracing::error;
 
 #[derive(FromRow)]

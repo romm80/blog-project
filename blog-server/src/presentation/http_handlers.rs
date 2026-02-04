@@ -8,7 +8,7 @@ use crate::{
     bootstrap::{App, TokenService},
     presentation::{
         dto,
-        dto::{AuthResponse, Post, Token},
+        dto::{AuthResponse, Post},
         error::AppError,
         middlewares,
         middlewares::AuthUser,
@@ -65,7 +65,7 @@ async fn register(
     Ok((
         StatusCode::CREATED,
         Json(AuthResponse {
-            token: Token { token },
+            token,
             user: user.into(),
         }),
     ))
@@ -83,7 +83,7 @@ async fn login(
     Ok((
         StatusCode::OK,
         Json(AuthResponse {
-            token: Token { token },
+            token,
             user: user.into(),
         }),
     ))
@@ -120,7 +120,7 @@ async fn update_post(
         .blog_service
         .update_post(
             auth_user.user_id,
-            UpdatePost::new(id, req.title.as_ref(), req.content.as_ref())?,
+            UpdatePost::new(id, req.title.clone(), req.content.clone())?,
         )
         .await?;
     Ok((StatusCode::OK, Json(Post::from(post))))

@@ -5,8 +5,10 @@ use crate::domain::{
     user::User,
     user::{Email, Username},
 };
-use sqlx::types::chrono::{DateTime, Utc};
-use sqlx::{FromRow, PgPool};
+use sqlx::{
+    types::chrono::{DateTime, Utc}, FromRow,
+    PgPool,
+};
 use tracing::error;
 
 #[derive(FromRow)]

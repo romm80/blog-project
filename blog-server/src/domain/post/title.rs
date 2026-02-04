@@ -1,6 +1,6 @@
 use crate::domain::error::DomainError;
 
-#[derive(Debug)]
+#[derive(PartialEq, Debug, Clone)]
 pub struct Title(String);
 
 impl Title {

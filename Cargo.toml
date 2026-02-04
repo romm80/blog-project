@@ -27,3 +27,4 @@ derive_more = { version = "2", features = ["from", "into"] }
 tonic = { version = "0.14" }
 prost = { version = "0.14" }
 tonic-prost = { version = "0.14" }
+tonic-prost-build = "0.14"
