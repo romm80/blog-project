@@ -1,4 +1,4 @@
-use crate::grpc_client::{AuthUserResponse, ListPostsResponse, Post, User};
+use crate::grpc_client::{AuthUserResponse, ListPostsResponse, Post, PostRead, User};
 use chrono::{TimeZone, Utc};
 use serde::{Deserialize, Serialize};
 
@@ -102,6 +102,40 @@ impl From<Post> for PostDTO {
     }
 }
 
+#[derive(Debug, Deserialize)]
+pub struct PostReadModelDTO {
+    pub id: i64,
+    pub title: String,
+    pub content: String,
+    pub author_id: i64,
+    pub author: String,
+    pub created_at: chrono::DateTime<Utc>,
+    pub updated_at: chrono::DateTime<Utc>,
+}
+
+impl From<PostRead> for PostReadModelDTO {
+    fn from(post: PostRead) -> Self {
+        let created_at = Utc.timestamp_opt(post.created_at, 0).single();
+        if created_at.is_none() {
+            eprintln!("wrong post.created_at timestamp: {}", post.created_at)
+        }
+        let updated_at = Utc.timestamp_opt(post.updated_at, 0).single();
+        if updated_at.is_none() {
+            eprintln!("wrong post.updated_at timestamp: {}", post.updated_at)
+        }
+
+        Self {
+            id: post.id,
+            title: post.title,
+            content: post.content,
+            author_id: post.author_id,
+            author: post.author,
+            created_at: created_at.unwrap_or_default(),
+            updated_at: updated_at.unwrap_or_default(),
+        }
+    }
+}
+
 #[derive(Serialize, Debug)]
 pub struct PaginationDTO {
     pub limit: i64,
@@ -110,7 +144,7 @@ pub struct PaginationDTO {
 
 #[derive(Debug, Deserialize)]
 pub struct ListPostsDTO {
-    pub posts: Vec<PostDTO>,
+    pub posts: Vec<PostReadModelDTO>,
     pub total: i64,
     pub limit: i64,
     pub offset: i64,

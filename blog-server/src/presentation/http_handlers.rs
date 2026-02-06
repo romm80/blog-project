@@ -8,7 +8,7 @@ use crate::{
     bootstrap::{App, TokenService},
     presentation::{
         dto,
-        dto::{AuthResponse, Post},
+        dto::{AuthResponse, Post, PostReadModel},
         error::AppError,
         middlewares,
         middlewares::AuthUser,
@@ -77,7 +77,7 @@ async fn login(
 ) -> Result<(StatusCode, Json<AuthResponse>), AppError> {
     let (token, user) = state
         .auth_service
-        .login(Login::new(&req.username, &req.password)?)
+        .login(Login::new(&req.username, &req.password))
         .await?;
 
     Ok((
@@ -144,12 +144,12 @@ async fn list_posts(
 ) -> Result<(StatusCode, Json<ListPostsResponse>), AppError> {
     let (posts, total) = state
         .blog_service
-        .get_all_posts(pagination.limit, pagination.offset)
+        .list_posts(pagination.limit, pagination.offset)
         .await?;
     Ok((
         StatusCode::OK,
         Json(ListPostsResponse {
-            posts: posts.into_iter().map(Post::from).collect(),
+            posts: posts.into_iter().map(PostReadModel::from).collect(),
             total,
             limit: pagination.limit,
             offset: pagination.offset,

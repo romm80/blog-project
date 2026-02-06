@@ -1,7 +1,4 @@
-use crate::domain::{
-    error::DomainError,
-    user::{Password, Username},
-};
+use crate::domain::user::{Password, Username};
 
 pub struct Login {
     pub username: Username,
@@ -9,10 +6,10 @@ pub struct Login {
 }
 
 impl Login {
-    pub fn new(username: &str, password: &str) -> Result<Self, DomainError> {
-        Ok(Self {
-            username: Username::new(username)?,
-            password: Password::new(password)?,
-        })
+    pub fn new(username: &str, password: &str) -> Self {
+        Self {
+            username: Username::new_unchecked(username.to_string()),
+            password: Password::new_unchecked(password.to_string()),
+        }
     }
 }

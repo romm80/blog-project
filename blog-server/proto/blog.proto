@@ -95,8 +95,18 @@ message ListPostsRequest{
   optional int64 offset = 2;
 }
 
+message PostRead {
+  int64  id = 1;
+  string title = 2;
+  string content = 3;
+  int64 author_id = 4;
+  string author = 5;
+  int64 created_at = 6;
+  int64 updated_at = 7;
+}
+
 message ListPostsResponse{
-  repeated Post posts = 1;
+  repeated PostRead posts = 1;
   int64 total = 2;
   int64 limit = 3;
   int64 offset = 4;

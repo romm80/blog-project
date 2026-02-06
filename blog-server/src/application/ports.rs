@@ -1,4 +1,4 @@
-use crate::domain::{error, post, user};
+use crate::domain::{error, post, read_model, user};
 
 pub trait PasswordHasher: Clone + Send + 'static {
     fn hash_password(&self, password: String) -> Result<String, error::DomainError>;
@@ -6,7 +6,7 @@ pub trait PasswordHasher: Clone + Send + 'static {
 }
 
 pub trait TokenService: Clone + Send + 'static {
-    fn generate(&self, user_id: i64) -> Result<String, error::DomainError>;
+    fn generate(&self, user_id: i64, username: String) -> Result<String, error::DomainError>;
 }
 
 pub trait UserRepository: Clone + Send + Sync + 'static {
@@ -25,9 +25,9 @@ pub trait PostRepository: Clone + Send + 'static {
     async fn find_by_id(&self, id: i64) -> Result<Option<post::Post>, error::DomainError>;
     async fn update_post(&self, post: post::Post) -> Result<post::Post, error::DomainError>;
     async fn delete_post(&self, id: i64) -> Result<(), error::DomainError>;
-    async fn get_all_posts(
+    async fn list_posts(
         &self,
         limit: i64,
         offset: i64,
-    ) -> Result<(Vec<post::Post>, i64), error::DomainError>;
+    ) -> Result<(Vec<read_model::PostReadModel>, i64), error::DomainError>;
 }

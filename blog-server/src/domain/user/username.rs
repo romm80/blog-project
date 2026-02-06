@@ -27,6 +27,10 @@ impl Username {
         Ok(Self(v.into()))
     }
 
+    pub fn new_unchecked(username: String) -> Self {
+        Self(username)
+    }
+
     pub fn as_str(&self) -> &str {
         &self.0
     }

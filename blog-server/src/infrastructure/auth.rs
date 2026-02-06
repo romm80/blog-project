@@ -1,9 +1,9 @@
 use crate::{application::ports, domain::error::DomainError, infrastructure::config::AppConfig};
 use argon2::{
-    Argon2, PasswordHash, PasswordHasher, PasswordVerifier,
-    password_hash::{SaltString, rand_core::OsRng},
+    password_hash::{rand_core::OsRng, SaltString}, Argon2, PasswordHash, PasswordHasher,
+    PasswordVerifier,
 };
-use jsonwebtoken::{DecodingKey, EncodingKey, Header, Validation, decode, encode};
+use jsonwebtoken::{decode, encode, DecodingKey, EncodingKey, Header, Validation};
 use serde::{Deserialize, Serialize};
 use sqlx::types::chrono::Utc;
 use std::time::Duration;
@@ -44,6 +44,7 @@ impl ports::PasswordHasher for Argon2Hasher {
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Claims {
     pub sub: i64,
+    pub username: String,
     iat: i64,
     exp: i64,
 }
@@ -75,10 +76,11 @@ impl JwtService {
 }
 
 impl ports::TokenService for JwtService {
-    fn generate(&self, user_id: i64) -> Result<String, DomainError> {
+    fn generate(&self, user_id: i64, username: String) -> Result<String, DomainError> {
         let now = Utc::now();
         let claims = Claims {
             sub: user_id,
+            username,
             iat: now.timestamp(),
             exp: (now + Duration::from_hours(self.exp)).timestamp(),
         };

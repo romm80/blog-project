@@ -2,6 +2,7 @@ use crate::application::ports;
 use crate::domain::{
     error::DomainError,
     post::{NewPost, Post, UpdatePost},
+    read_model,
 };
 use tracing::info;
 
@@ -47,12 +48,12 @@ where
         }
     }
 
-    pub async fn get_all_posts(
+    pub async fn list_posts(
         &self,
         limit: i64,
         offset: i64,
-    ) -> Result<(Vec<Post>, i64), DomainError> {
-        self.post_repo.get_all_posts(limit, offset).await
+    ) -> Result<(Vec<read_model::PostReadModel>, i64), DomainError> {
+        self.post_repo.list_posts(limit, offset).await
     }
 
     pub async fn update_post(

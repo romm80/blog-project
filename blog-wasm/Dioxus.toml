@@ -1,0 +1,11 @@
+[application]
+name = "blog-wasm"
+
+[web.app]
+title = "Blog"
+
+[web.resource.dev]
+dir = "assets"
+
+[web.resource.release]
+dir = "assets"

@@ -42,6 +42,10 @@ impl Password {
         Ok(Self(v.to_string()))
     }
 
+    pub fn new_unchecked(password: String) -> Self {
+        Self(password)
+    }
+
     pub fn as_str(&self) -> &str {
         &self.0
     }

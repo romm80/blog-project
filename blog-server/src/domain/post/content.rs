@@ -19,6 +19,10 @@ impl Content {
         Ok(Self(content.into()))
     }
 
+    pub fn new_unchecked(title: &str) -> Self {
+        Self(title.into())
+    }
+
     pub fn as_str(&self) -> &str {
         self.0.as_str()
     }

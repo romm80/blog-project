@@ -1,6 +1,7 @@
 use crate::bootstrap::{App, TokenService};
 use crate::domain::{
     post::{NewPost, UpdatePost},
+    read_model,
     user::{Login, NewUser},
     {post, user},
 };
@@ -66,7 +67,7 @@ impl BlogService for GrpcService {
         let (token, user) = self
             .state
             .auth_service
-            .login(Login::new(&req.username, &req.password)?)
+            .login(Login::new(&req.username, &req.password))
             .await?;
 
         Ok(Response::new(AuthUserResponse {
@@ -142,7 +143,7 @@ impl BlogService for GrpcService {
         let req = request.into_inner();
         let limit = req.limit.unwrap_or(10);
         let offset = req.offset.unwrap_or(0);
-        let (posts, total) = self.state.blog_service.get_all_posts(limit, offset).await?;
+        let (posts, total) = self.state.blog_service.list_posts(limit, offset).await?;
 
         Ok(Response::new(ListPostsResponse {
             posts: posts.into_iter().map(Into::into).collect(),
@@ -171,6 +172,20 @@ impl From<post::Post> for Post {
             title: post.title.as_str().into(),
             content: post.content.as_str().into(),
             author_id: post.author_id.into(),
+            created_at: post.created_at.timestamp(),
+            updated_at: post.updated_at.timestamp(),
+        }
+    }
+}
+
+impl From<read_model::PostReadModel> for PostRead {
+    fn from(post: read_model::PostReadModel) -> Self {
+        Self {
+            id: post.id,
+            title: post.title,
+            content: post.content,
+            author_id: post.author_id,
+            author: post.author,
             created_at: post.created_at.timestamp(),
             updated_at: post.updated_at.timestamp(),
         }

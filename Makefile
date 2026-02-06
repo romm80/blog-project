@@ -1,4 +1,4 @@
-.PHONY: up down logs clean
+.PHONY: up down logs clean build
 
 up:
 	docker-compose up -d
@@ -11,3 +11,6 @@ logs:
 
 clean:
 	docker-compose down -v
+
+run-server:
+	cargo run --bin blog-server
