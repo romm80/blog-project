@@ -83,7 +83,7 @@ impl UserRepository for PostgresUserRepository {
             .fetch_optional(&self.pool)
             .await
             .map_err(|e| {
-                error!("users: find_by_username db error: {:?}", e);
+                error!("users: find_by_id db error: {:?}", e);
                 DomainError::Internal("database error".to_string())
             })?;
 

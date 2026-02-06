@@ -1,6 +1,7 @@
 /target
 /.idea
 /.tmp
+.sqlx/
 
 .env
 .blog_token

@@ -56,6 +56,12 @@ impl BlogApp {
     }
 }
 
+/// Извлекает user_id и username из JWT-токена без проверки подписи.
+/// JWT состоит из трёх частей (header.payload.signature), разделённых точкой.
+/// Декодируем только payload (parts[1]) из Base64, парсим как JSON
+/// и читаем claims "sub" (user_id) и "username".
+/// Верификация подписи не нужна — токен уже проверен сервером при выдаче,
+/// здесь мы только извлекаем данные для отображения в UI.
 fn extract_user_from_token(token: &str) -> Option<(i64, String)> {
     let parts: Vec<&str> = token.split('.').collect();
     if parts.len() != 3 {

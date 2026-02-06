@@ -36,6 +36,10 @@ impl BlogClient {
     }
 }
 
+/// Макрос для диспетчеризации вызовов между HTTP и gRPC транспортами.
+/// Избавляет от дублирования match-выражений в каждом методе BlogClient:
+/// вместо ручного match по Client::Http/Client::Grpc в каждом методе,
+/// `dispatch!(self, method(args))` генерирует match и await автоматически.
 macro_rules! dispatch {
     ($self:ident, $call:ident($($args:tt)*)) => {
         match &mut $self.client {

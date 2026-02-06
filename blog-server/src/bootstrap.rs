@@ -12,20 +12,27 @@ use anyhow::Context;
 use axum::Router;
 use sqlx::PgPool;
 
-pub type PasswordHasher = infrastructure::auth::Argon2Hasher;
+// Конкретные типы для DI-контейнера (Dependency Injection).
+// Сервисы (AuthService, BlogService) параметризованы trait-ами (порты),
+// здесь фиксируем конкретные реализации (адаптеры) через type alias.
+pub type PasswordHasher = infrastructure::hasher::Argon2Hasher;
 pub type UserRepository = data::user_repository::PostgresUserRepository;
-pub type TokenService = infrastructure::auth::JwtService;
+pub type TokenService = infrastructure::jwt::JwtService;
 pub type PostRepository = data::post_repository::PostgresPostRepository;
 
 pub type App = state::AppState<PasswordHasher, UserRepository, TokenService, PostRepository>;
 
+/// Создаёт и связывает все слои приложения (composition root):
+/// БД → репозитории → сервисы → HTTP router + gRPC service.
+/// Оба транспорта разделяют один AppState (через Clone),
+/// что гарантирует единый доступ к бизнес-логике.
 pub async fn create_app(
     cfg: &AppConfig,
 ) -> Result<(Router, BlogServiceServer<GrpcService>), anyhow::Error> {
     let db_pool = init_db(cfg).await?;
 
-    let hasher = infrastructure::auth::Argon2Hasher::new();
-    let token_service = infrastructure::auth::JwtService::new(cfg);
+    let hasher = infrastructure::hasher::Argon2Hasher::new();
+    let token_service = infrastructure::jwt::JwtService::new(cfg);
 
     let user_repo = data::user_repository::PostgresUserRepository::new(db_pool.clone());
     let auth_service =

@@ -11,6 +11,11 @@ pub struct AuthUser {
     pub user_id: i64,
 }
 
+/// Axum middleware для JWT-авторизации.
+/// Извлекает токен из заголовка "Authorization: Bearer <token>",
+/// верифицирует подпись через TokenService и, если токен валиден,
+/// помещает AuthUser { user_id } в extensions запроса —
+/// далее хэндлеры получают его через Extension<AuthUser>.
 pub async fn authorize(
     State(state): State<TokenService>,
     header_map: HeaderMap,
