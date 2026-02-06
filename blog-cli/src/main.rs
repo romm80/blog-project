@@ -52,7 +52,10 @@ async fn main() -> anyhow::Result<()> {
             match res {
                 Ok(r) => {
                     println!("{:#?}", r);
-                    write_token(r.token)?
+                    match write_token(r.token) {
+                        Ok(_) => {}
+                        Err(e) => eprintln!("write token error: {}", e),
+                    }
                 }
                 Err(e) => eprintln!("error registering user: {}", e),
             }
@@ -62,9 +65,12 @@ async fn main() -> anyhow::Result<()> {
             match res {
                 Ok(r) => {
                     println!("{:#?}", r);
-                    write_token(r.token)?
+                    match write_token(r.token) {
+                        Ok(_) => {}
+                        Err(e) => eprintln!("write token error: {}", e),
+                    }
                 }
-                Err(e) => eprintln!("error login user: {}", e),
+                Err(e) => eprintln!("error logging in: {}", e),
             }
         }
         Command::CreatePost { title, content } => {

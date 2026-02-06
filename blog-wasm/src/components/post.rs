@@ -23,6 +23,8 @@ pub fn Post(id: i64) -> Element {
             Some(Ok(post)) => rsx! {{
                 let date = post.created_at.format("%d %b %Y").to_string();
                 let post_id = post.id;
+                let is_author = app.read().is_author(post.author_id);
+
                 rsx!{
                     article {
                         h1 { "{post.title}" }
@@ -30,8 +32,9 @@ pub fn Post(id: i64) -> Element {
                         div { class: "content", "{post.content}" }
 
                         Button {
-                             variant: ButtonVariant::Primary,
-                             onclick: move |_| {
+                            variant: ButtonVariant::Primary,
+                            disabled: !is_author,
+                            onclick: move |_| {
                                 nav.push(Route::UpdatePost { id: post_id });
                             },
                             "Редактировать пост",

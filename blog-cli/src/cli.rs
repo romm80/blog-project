@@ -61,9 +61,9 @@ pub enum Command {
     },
     /// Список постов
     ListPosts {
-        #[arg(short, long, help = "Количество постов")]
+        #[arg(short, long, help = "Количество постов", default_value_t = 10)]
         limit: i64,
-        #[arg(short, long, help = "С какого поста выводить")]
+        #[arg(short, long, help = "С какого поста выводить", default_value_t = 0)]
         offset: i64,
     },
 }
